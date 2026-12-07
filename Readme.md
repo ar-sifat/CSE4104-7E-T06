@@ -1,11 +1,9 @@
 # AI Smart Study Planner
 
-An AI powered weekly study schedule generator for university students.
-
 **Course:** CSE 4104 – Software Development III
-**Team:** CSE4104-7E-T06
-**Section:** 7E
-**Course Teacher:** Md. Riaz Mahmud, Assistant Professor, Department of CSE, NUBTK
+**Team:** CSE4104-7E-T06 | **Section:** 7E
+
+AI Smart Study Planner is a web application that helps university students organize their subjects, assignments and exam dates. It uses Google Gemini AI to create a personalized 7-day study plan, based on deadlines, subject difficulty, estimated hours and the student's available study time.
 
 ## Team Members
 
@@ -15,128 +13,71 @@ An AI powered weekly study schedule generator for university students.
 | Asafur Rahman Sifat | 11230321367 | Member |
 | Sk. Md. Habibullah | 11230321381 | Member |
 
-## Project Description
-
-AI Smart Study Planner is a web application that helps university students organize their subjects, assignments and exam dates. Using Google Gemini AI, it creates a personalized 7-day study plan based on deadlines, subject difficulty, estimated hours and the student's available study time. The plan also includes short explanations.
-
-## Features
-
-- User registration, login and logout
-- Add, edit and delete subjects with difficulty level
-- Add, edit and delete assignments and exams
-- Dashboard with upcoming deadlines and progress
-- AI generated 7-day study plan with explanations
-- Mark study sessions as completed
-- Save, view and delete study plans
-- Admin can view and manage users
-
-## Technology Used
+## Technology Stack
 
 | Part | Technology |
 |---|---|
 | Frontend | React.js, CSS |
 | Backend | Node.js, Express.js |
-| Database | MongoDB |
+| Database | MongoDB (Mongoose) |
+| Authentication | JWT, bcrypt |
 | AI Service | Google Gemini API |
 | Deployment | Vercel (frontend), Render (backend) |
-| Tools | Git, GitHub, VS Code |
+| Tools | Git, GitHub, VS Code, Postman |
 
-## System Architecture
-
-```
-Frontend (React.js)
-        ↓
-Backend API (Node.js + Express.js)
-        ↓
-Database (MongoDB)
-        ↓
-AI Service (Google Gemini API)
-```
-
-## Repository Structure
+## Project Structure
 
 ```
-frontend/        Frontend code (React.js)
-backend/         Backend code (Node.js + Express.js)
-database/        Database files
-documentation/   Proposal, SRS, System Design, UI Design, User Flow and Development Plan documents
-design/          Wireframes (UI screens) and User Flow diagram
-diagrams/        Architecture, ER, Use Case and Activity diagrams
+frontend/        React.js app (Week 07)
+backend/         Node.js + Express.js API
+database/        Database design (collections, keys, relationships)
+documentation/   Weekly reports
+postman/         Postman API collection
 README.md
 ```
 
-## Project Setup Instructions
+## Current Progress (Week 06)
 
-1. Clone the repository
-   ```
-   git clone <repository-link>
-   ```
-2. Run the backend
-   ```
-   cd backend
-   npm install
-   npm start
-   ```
-3. Run the frontend
-   ```
-   cd frontend
-   npm install
-   npm run dev
-   ```
-4. Create a `.env` file inside `backend/` and add:
-   ```
-   MONGO_URI=your_mongodb_connection_string
-   JWT_SECRET=your_secret_key
-   GEMINI_API_KEY=your_gemini_api_key
-   ```
+- [x] Backend project setup (Node.js + Express.js)
+- [x] MongoDB database with 5 collections based on the ER diagram
+- [x] Registration, login and logout with JWT and bcrypt
+- [x] Role management (student / admin)
+- [x] Profile, Subjects, Assignments & Exams, Dashboard and Admin APIs
+- [x] Validation and error handling
+- [x] API testing with Postman
+- [ ] Frontend (Week 07)
+- [ ] Gemini AI study plan APIs (Week 08)
 
-## Development Plan
+## How to Run the Backend
 
-| Week | Work | Responsible |
-|---|---|---|
-| Week 06 | Backend Development (login, register, subjects, tasks APIs) and Database setup | All members |
-| Week 07 | Frontend Development (all pages in React.js) | Sifat |
-| Week 08 | AI Integration (Gemini AI study plan) | Ratul |
-| Week 09 | Feature Completion (dashboard, saved plans, admin panel) | All members |
-| Week 10 | Testing and Debugging | Habib |
-| Week 11 | Deployment | Ratul |
+1. Install [Node.js](https://nodejs.org) (LTS version).
+2. Open a terminal in the `backend` folder and run `npm install`.
+3. Copy `.env.example` to a new file named `.env` and fill in your MongoDB connection string and JWT secret.
+4. Create the admin account: `npm run create-admin`
+5. Start the server: `npm run dev`
+6. The API runs at `http://localhost:5000`
 
-## Team Task Distribution
+## API Endpoints
 
-| Member | Responsibilities |
-|---|---|
-| Sanjed Ahmed Ratul (Team Leader) | Backend Development, AI Integration, Deployment |
-| Asafur Rahman Sifat | Backend Development, Frontend Development, UI Design |
-| Sk. Md. Habibullah | Backend Development, Database Management, Testing, Documentation |
+| Method | Endpoint | Purpose | Access |
+|---|---|---|---|
+| POST | /register | Create new account | Public |
+| POST | /login | Log in and get a token | Public |
+| POST | /logout | Log out | Logged in |
+| GET | /profile | View profile | Logged in |
+| PUT | /profile | Update name / password | Logged in |
+| GET | /subjects | View all subjects | Student |
+| POST | /subjects | Add a subject | Student |
+| PUT | /subjects/:id | Edit a subject | Student |
+| DELETE | /subjects/:id | Delete a subject | Student |
+| GET | /tasks | View assignments and exams | Student |
+| POST | /tasks | Add assignment or exam | Student |
+| PUT | /tasks/:id | Edit a task or update status | Student |
+| DELETE | /tasks/:id | Delete a task | Student |
+| GET | /dashboard | Task counts and upcoming deadlines | Student |
+| GET | /admin/users | View all users | Admin |
+| PUT | /admin/users/:id | Activate or deactivate a user | Admin |
 
-## Documents
+Logged-in requests need the header `Authorization: Bearer <token>`.
 
-| Week | Document |
-|---|---|
-| Week 02 | `documentation/CSE4104-7E-T06_Proposal.pdf` |
-| Week 03 | `documentation/CSE4104-7E-T06_SRS.pdf` |
-| Week 04 | `documentation/CSE4104-7E-T06_SystemDesign.pdf` |
-| Week 05 | `documentation/CSE4104-7E-T06_UIDesign.pdf` |
-| Week 05 | `documentation/CSE4104-7E-T06_UserFlow.pdf` |
-| Week 05 | `documentation/CSE4104-7E-T06_DevelopmentPlan.pdf` |
-
-## Diagrams
-
-- `diagrams/CSE4104-7E-T06_ArchitectureDiagram.pdf`
-- `diagrams/CSE4104-7E-T06_ERDiagram.pdf`
-- `diagrams/CSE4104-7E-T06_UseCaseDiagram.pdf`
-- `diagrams/CSE4104-7E-T06_ActivityDiagram.pdf`
-
-## UI Design
-
-- Wireframes of all main screens are in the `design/` folder
-
-## Progress
-
-| Week | Task | Status |
-|---|---|---|
-| Week 01 | Team formation and project idea | Done |
-| Week 02 | Project proposal and GitHub repository | Done |
-| Week 03 | Software Requirement Specification (SRS) | Done |
-| Week 04 | System Design and Software Architecture | Done |
-| Week 05 | UI/UX Design and Development Planning | Done |
+To test every API, import `postman/CSE4104-7E-T06_APICollection.json` into Postman.
